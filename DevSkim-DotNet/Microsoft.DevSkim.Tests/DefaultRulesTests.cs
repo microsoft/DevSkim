@@ -316,13 +316,18 @@ public class DefaultRulesTests
     [DataRow("DS440010", "tls.c", "options |= SSL_OP_NO_TLSv1_1;", 1)]
     public void DefaultRuleRegression(string ruleId, string fileName, string content, int expectedFindings)
     {
+        Assert.AreEqual(expectedFindings, AnalyzeWithDefaultRule(ruleId, fileName, content).Count(issue => !issue.IsSuppressionInfo));
+    }
+
+    private static IEnumerable<Issue> AnalyzeWithDefaultRule(string ruleId, string fileName, string content)
+    {
         DevSkimRuleSet ruleSet = DevSkimRuleSet.GetDefaultRuleSet().WithIds(new[] { ruleId });
         Assert.AreEqual(1, ruleSet.Count(), $"Rule {ruleId} must be embedded exactly once.");
         var analyzer = new DevSkimRuleProcessor(ruleSet, new DevSkimRuleProcessorOptions()
         {
             SeverityFilter = ruleSet.Single().Severity
         });
-        Assert.AreEqual(expectedFindings, analyzer.Analyze(content, fileName).Count(issue => !issue.IsSuppressionInfo));
+        return analyzer.Analyze(content, fileName);
     }
 
     [TestMethod]
@@ -330,6 +335,8 @@ public class DefaultRulesTests
     [DataRow("net20", 1)]
     [DataRow("net35", 1)]
     [DataRow("net40", 1)]
+    [DataRow("net401", 1)]
+    [DataRow("net402", 1)]
     [DataRow("net403", 1)]
     [DataRow("net45", 1)]
     [DataRow("net451", 1)]
@@ -373,6 +380,20 @@ public class DefaultRulesTests
     {
         string content = $"<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><TargetFramework>{targetFramework}</TargetFramework></PropertyGroup></Project>";
         DefaultRuleRegression("DS450000", "test.csproj", content, expectedFindings);
+    }
+
+    [TestMethod]
+    public void OutdatedFrameworkHonorsSuppressionOnTheValueLine()
+    {
+        const string content = "<Project><PropertyGroup><TargetFramework>\n" +
+            "  net471  </TargetFramework><!-- DevSkim: ignore DS450000 -->\n" +
+            "</PropertyGroup></Project>";
+
+        Issue issue = AnalyzeWithDefaultRule("DS450000", "test.csproj", content).Single();
+
+        Assert.AreEqual(2, issue.StartLocation.Line);
+        Assert.AreEqual("net471", content.Substring(issue.Boundary.Index, issue.Boundary.Length));
+        Assert.IsTrue(issue.IsSuppressionInfo);
     }
 
     [TestMethod]

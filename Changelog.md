@@ -4,9 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.104] - 2026-12-02
+## [1.0.104] - 2026-12-04
 ### Fix
-- Match complete target framework monikers in DS450000 so modern .NET and .NET Framework 4.7.2 are not reported as obsolete, while preserving detection of legacy framework profiles and zero-padded aliases.
+- DS450000 no longer flags modern .NET targets or .NET Framework 4.7.2. It still detects obsolete targets, including `net401`, `net402`, legacy profiles, and zero-padded aliases. Findings highlight only the framework moniker, so inline suppressions on multiline values still work.
 
 ## [1.0.102] - 2026-11-05
 ### Pipeline

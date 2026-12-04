@@ -16,7 +16,7 @@
         "patterns": [
             {
                 "xpaths": ["//TargetFramework"],
-                "pattern": "\\A\\s*(?:net11|net20|net35|net40|net403|net45|net451|net452|net46|net461|net462|net47|net471)0*(?:-[a-z0-9.+-]+)?\\s*\\z",
+                "pattern": "(?<=\\A\\s*)net(?:11|20|35|40|401|402|403|45|451|452|46|461|462|47|471)0*(?:-[a-z0-9.+-]+)?(?=\\s*\\z)",
                 "type": "regex",
                 "scopes": [
                     "code"
