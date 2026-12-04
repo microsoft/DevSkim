@@ -16,7 +16,7 @@
         "patterns": [
             {
                 "xpaths": ["//TargetFramework"],
-                "pattern": "(net11|net20|net35|net40|net403|net45|net451|net452|net46|net461|net462|net47|net471)",
+                "pattern": "(?<=\\A\\s*)net(?:11|20|35|40|401|402|403|45|451|452|46|461|462|47|471)0*(?:-[a-z0-9.+-]+)?(?=\\s*\\z)",
                 "type": "regex",
                 "scopes": [
                     "code"
@@ -25,10 +25,23 @@
             }
         ],
         "must-match": [
-            "<TargetFramework>net11</TargetFramework>"
+            "<TargetFramework>net11</TargetFramework>",
+            "<TargetFramework>net471</TargetFramework>",
+            "<TargetFramework>net4710</TargetFramework>",
+            "<TargetFramework>net40-client</TargetFramework>",
+            "<TargetFramework>net45-custom</TargetFramework>",
+            "<TargetFramework> \n NET471\t </TargetFramework>"
         ],
         "must-not-match": [
-            "<TargetFramework>net999</TargetFramework>"
+            "<TargetFramework>net999</TargetFramework>",
+            "<TargetFramework>net472</TargetFramework>",
+            "<TargetFramework>net4720</TargetFramework>",
+            "<TargetFramework>net48</TargetFramework>",
+            "<TargetFramework>net481</TargetFramework>",
+            "<TargetFramework>net11.0</TargetFramework>",
+            "<TargetFramework>net11.0-windows</TargetFramework>",
+            "<TargetFramework>customnet471</TargetFramework>",
+            "<TargetFramework>net471custom</TargetFramework>"
         ]
     },
     {
